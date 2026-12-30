@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sinapsis · Full de recepció</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#CC1F28">
+<link rel="icon" href="icona-192.png">
+<style>
+  :root {
+    --vermell: #cc1f28; --vermell-fosc: #a3161e; --gris: #4a4a4a; --gris-clar: #f4f4f4;
+    --vora: #d6d6d6; --text: #1f1f1f; --ok: #1e7a3c; --radi: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--gris-clar); font-size: 18px; line-height: 1.4; }
+  header { background: #fff; border-bottom: 4px solid var(--vermell); padding: 18px 28px; display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .logo { font-size: 32px; font-weight: 800; letter-spacing: 2px; color: var(--gris); }
+  .logo span { color: var(--vermell); }
+  header p { margin: 0; color: var(--gris); font-size: 16px; }
+  main { max-width: 880px; margin: 0 auto; padding: 24px 20px 60px; }
+  h1 { font-size: 26px; margin: 0 0 6px; }
+  .ajuda { color: var(--gris); margin: 0 0 20px; font-size: 16px; }
+  section { background: #fff; border-radius: var(--radi); padding: 22px 24px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  section h2 { font-size: 19px; color: var(--vermell); margin: 0 0 16px; }
+  h3 { font-size: 16px; margin: 4px 0 12px; color: var(--gris); text-transform: uppercase; letter-spacing: .5px; }
+  .graella { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .graella-3 { display: grid; grid-template-columns: 1.2fr .6fr 1fr; gap: 16px 18px; }
+  .ample { grid-column: 1 / -1; }
+  .subbloc { border-top: 1px solid #eee; padding-top: 16px; margin-top: 18px; }
+  label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+  label .opc { font-weight: 400; color: #777; }
+  input[type=text], input[type=tel], input[type=email], input[type=date], input[type=number], select, textarea {
+    width: 100%; font: inherit; padding: 14px; border: 2px solid var(--vora); border-radius: 10px; background: #fff; min-height: 56px;
+  }
+  input[readonly] { background: var(--gris-clar); color: var(--gris); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--vermell); }
+  .error input, .error select, .error .canvas-wrap { border-color: var(--vermell) !important; background: #fff5f5; }
+  .error .sino label, .error .tria label { border-color: var(--vermell); }
+  .missatge-error { color: var(--vermell); font-size: 14px; margin-top: 4px; display: none; }
+  .error > .missatge-error, .error .missatge-error { display: block; }
+
+  .tipus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tipus button { font: inherit; font-size: 20px; font-weight: 700; padding: 22px; border-radius: var(--radi); border: 3px solid var(--vora); background: #fff; color: var(--gris); cursor: pointer; }
+  .tipus button small { display: block; font-weight: 400; font-size: 15px; margin-top: 4px; }
+  .tipus button[aria-pressed=true] { border-color: var(--vermell); background: #fff1f1; color: var(--vermell); }
+
+  /* Botons de tria (qui signa) */
+  .tria { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tria label, .sino label { position: relative; margin: 0; font-weight: 600; }
+  .tria input, .sino input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .tria span { display: inline-block; padding: 14px 20px; border: 2px solid var(--vora); border-radius: 10px; font-size: 16px; background: #fff; }
+  .tria input:checked + span { border-color: var(--vermell); background: var(--vermell); color: #fff; }
+
+  /* Autoritzacions Sí / No */
+  .autoritzacio { display: flex; gap: 18px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid #eee; }
+  .autoritzacio:last-child { border-bottom: 0; }
+  .autoritzacio .cos { flex: 1; }
+  .autoritzacio strong { display: block; font-size: 17px; }
+  .autoritzacio p { margin: 6px 0 0; font-size: 14.5px; color: var(--gris); }
+  .sino { display: flex; flex: none; border-radius: 10px; overflow: hidden; }
+  .sino label { border: 2px solid var(--vora); }
+  .sino label:first-child { border-radius: 10px 0 0 10px; border-right-width: 1px; }
+  .sino label:last-child { border-radius: 0 10px 10px 0; border-left-width: 1px; }
+  .sino span { display: block; width: 70px; padding: 12px 0; text-align: center; font-size: 17px; background: #fff; }
+  .sino input:checked + span { background: var(--vermell); color: #fff; }
+  .sino input[value=no]:checked + span { background: var(--gris); }
+  .intro-legal { background: var(--gris-clar); border-radius: 10px; padding: 14px 16px; font-size: 15.5px; margin-bottom: 6px; }
+  .intro-legal b { color: var(--vermell); }
+  .preambul { font-size: 14.5px; color: var(--gris); margin: 0 0 12px; }
+
+  .check { display: flex; gap: 14px; align-items: flex-start; font-weight: 400; font-size: 16px; padding: 10px 0; cursor: pointer; }
+  .check input { width: 30px; height: 30px; flex: none; accent-color: var(--vermell); margin: 0; }
+  .text-legal { font-size: 14px; color: var(--gris); background: var(--gris-clar); border-radius: 10px; padding: 14px; max-height: 180px; overflow: auto; margin-bottom: 8px; }
+  .nota { font-size: 13px; color: #777; font-style: italic; margin: 12px 0 0; }
+
+  .canvas-wrap { border: 2px dashed var(--vora); border-radius: var(--radi); background: #fff; position: relative; touch-action: none; }
+  canvas { display: block; width: 100%; height: 220px; touch-action: none; cursor: crosshair; }
+  .placeholder-firma { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #aaa; pointer-events: none; font-size: 18px; }
+  .linia-firma { position: absolute; left: 24px; right: 24px; bottom: 44px; border-bottom: 1px solid #ccc; pointer-events: none; }
+  .barra-firma { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; gap: 12px; flex-wrap: wrap; }
+  .barra-firma p { margin: 0; font-size: 15px; color: var(--gris); }
+
+  .boto { font: inherit; font-weight: 700; border: 0; border-radius: var(--radi); cursor: pointer; }
+  .boto-sec { background: #fff; border: 2px solid var(--vora); padding: 10px 18px; font-size: 16px; color: var(--gris); }
+  .boto-princ { width: 100%; background: var(--vermell); color: #fff; font-size: 22px; padding: 22px; }
+  .boto-princ:active { background: var(--vermell-fosc); }
+  .boto-princ:disabled { opacity: .6; }
+
+  .oculta { display: none !important; }
+  #pantalla-ok { position: fixed; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px; z-index: 10; }
+  #pantalla-ok .tic { width: 110px; height: 110px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+  #pantalla-ok h2 { font-size: 30px; margin: 0 0 10px; }
+  #pantalla-ok p { color: var(--gris); margin: 0 0 30px; }
+  .avis { background: #fff8e1; border: 1px solid #f0c36d; border-radius: 10px; padding: 12px 16px; font-size: 15px; margin-bottom: 20px; max-width: 520px; }
+  #error-general { background: #fff1f1; color: var(--vermell); border: 2px solid var(--vermell); border-radius: 10px; padding: 14px 18px; margin-bottom: 16px; font-weight: 600; }
+
+  /* Estat d'enviament (per al personal) */
+  #estat { margin-left: auto; font-size: 14px; padding: 6px 12px; border-radius: 20px; background: #fff8e1; border: 1px solid #f0c36d; color: #7a5a00; }
+  #estat.mal { background: #fff1f1; border-color: var(--vermell); color: var(--vermell); }
+  .logo { user-select: none; -webkit-user-select: none; }
+
+  /* Configuració */
+  #pantalla-config { position: fixed; inset: 0; background: var(--gris-clar); z-index: 20; overflow: auto; padding: 30px 20px; }
+  #pantalla-config section { max-width: 640px; margin: 0 auto 18px; }
+  #pantalla-config .botons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+  #pantalla-config .botons .boto { flex: 1; padding: 16px; font-size: 18px; }
+  #resultat-config { margin-top: 14px; font-weight: 600; }
+  #resultat-config.ok { color: var(--ok); }
+  #resultat-config.mal { color: var(--vermell); }
+
+  @media (max-width: 680px) {
+    .graella, .graella-3, .tipus { grid-template-columns: 1fr; }
+    .autoritzacio { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>S</span>INAPSIS</div>
+  <p>Centre de psicologia i logopèdia · El Vendrell</p>
+  <span id="estat" class="oculta"></span>
+</header>
+
+<main>
+  <h1>Full de recepció</h1>
+  <p class="ajuda">Ompliu les dades, responeu les autoritzacions i signeu al final. Els camps marcats com a <em>opcional</em> no són obligatoris.</p>
+
+  <form id="form" novalidate autocomplete="off">
+    <section>
+      <h2>Qui vindrà a la consulta?</h2>
+      <div data-camp="tipus">
+        <div class="tipus">
+          <button type="button" data-tipus="adult" aria-pressed="false">Un adult<small>Jo mateix/a (18 anys o més)</small></button>
+          <button type="button" data-tipus="menor" aria-pressed="false">Un menor<small>Fill/a o menor a càrrec meu</small></button>
+        </div>
+        <div class="missatge-error" style="margin-top:8px">Trieu una opció per continuar.</div>
+      </div>
+    </section>
+
+    <div id="cos" class="oculta">
+      <div id="error-general" class="oculta">Reviseu els camps marcats en vermell.</div>
+
+      <!-- DADES PERSONALS -->
+      <section>
+        <h2 id="titol-persona">Dades personals</h2>
+        <div class="graella">
+          <div class="ample" data-camp="nomCognoms"><label for="nomCognoms">Nom i cognoms</label><input type="text" id="nomCognoms" autocapitalize="words"><div class="missatge-error">Camp obligatori</div></div>
+          <div data-camp="dataNaixement"><label for="dataNaixement">Data de naixement</label><input type="date" id="dataNaixement"><div class="missatge-error">Camp obligatori</div></div>
+          <div><label for="edat">Edat</label><input type="text" id="edat" readonly tabindex="-1" placeholder="Es calcula sola"></div>
+          <div data-camp="dni"><label for="dni">DNI / NIE <span class="opc nomes-menor">(opcional)</span></label><input type="text" id="dni" autocapitalize="characters"><div class="missatge-error">Camp obligatori</div></div>
+          <!-- Adult -->
+          <div class="nomes-adult" data-camp="professio"><label for="professio">Professió</label><input type="text" id="professio"><div class="missatge-error">Camp obligatori</div></div>
+          <div class="nomes-adult" data-camp="estatCivil"><label for="estatCivil">Estat civil</label>
+            <select id="estatCivil"><option value="">— Trieu —</option><option>Solter/a</option><option>Casat/da</option><option>Parella de fet</option><option>Separat/da</option><option>Divorciat/da</option><option>Vidu/vídua</option></select><div class="missatge-error">Camp obligatori</div></div>
+          <div class="nomes-adult" data-camp="fills"><label for="fills">Fills</label><input type="text" id="fills" placeholder="Ex.: No / 2 (8 i 12 anys)"><div class="missatge-error">Camp obligatori</div></div>
+          <!-- Menor -->
+          <div class="nomes-menor" data-camp="centreEducatiu"><label for="centreEducatiu">Centre educatiu</label><input type="text" id="centreEducatiu"><div class="missatge-error">Camp obligatori</div></div>
+          <div class="nomes-menor ample" data-camp="mestre"><label for="mestre">Nom del/de la mestre/a</label><input type="text" id="mestre" autocapitalize="words"><div class="missatge-error">Camp obligatori</div></div>
+          <!-- Germans (adults i menors) -->
+          <div data-camp="germans"><label>Té germans?</label><div class="sino" style="display:inline-flex"><label><input type="radio" name="germans" value="si"><span>Sí</span></label><label><input type="radio" name="germans" value="no"><span>No</span></label></div><div class="missatge-error">Trieu sí o no.</div></div>
+          <div data-camp="numGermans" id="bloc-numGermans" class="oculta"><label for="numGermans">Quants germans?</label><input type="number" id="numGermans" min="1" max="20" inputmode="numeric"><div class="missatge-error">Indiqueu quants germans.</div></div>
+        </div>
+      </section>
+
+      <!-- QUI SOU / DADES FAMILIARS (menor) -->
+      <section class="nomes-menor">
+        <h2>Qui sou?</h2>
+        <p class="ajuda">Qui omple aquest formulari i signa les autoritzacions del nen/a.</p>
+        <div data-camp="signa">
+          <div class="tria">
+            <label><input type="radio" name="signa" value="pare"><span>Pare / Tutor</span></label>
+            <label><input type="radio" name="signa" value="mare"><span>Mare / Tutora</span></label>
+            <label><input type="radio" name="signa" value="ambdos"><span>Tots dos</span></label>
+            <label><input type="radio" name="signa" value="altre"><span>Un altre representant legal</span></label>
+          </div>
+          <div class="missatge-error">Trieu una opció.</div>
+        </div>
+        <div id="bloc-pare" class="subbloc oculta"></div>
+        <div id="bloc-mare" class="subbloc oculta"></div>
+        <div id="bloc-altre" class="subbloc oculta">
+          <h3>Representant legal</h3>
+          <div class="graella">
+            <div class="ample" data-camp="altreNom"><label for="altreNom">Nom i cognoms</label><input type="text" id="altreNom" autocapitalize="words"><div class="missatge-error">Camp obligatori</div></div>
+            <div data-camp="altreDni"><label for="altreDni">DNI / NIE</label><input type="text" id="altreDni" autocapitalize="characters"><div class="missatge-error">Camp obligatori</div></div>
+            <div data-camp="altreMobil"><label for="altreMobil">Mòbil</label><input type="tel" id="altreMobil" inputmode="tel"><div class="missatge-error">Camp obligatori</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTE -->
+      <section>
+        <h2>Contacte</h2>
+        <div class="graella">
+          <div class="ample" data-camp="adreca"><label for="adreca">Adreça</label><input type="text" id="adreca"><div class="missatge-error">Camp obligatori</div></div>
+          <div data-camp="municipi"><label for="municipi">Municipi</label><input type="text" id="municipi" autocapitalize="words"><div class="missatge-error">Camp obligatori</div></div>
+          <div class="nomes-adult" data-camp="mobil"><label for="mobil">Mòbil</label><input type="tel" id="mobil" inputmode="tel"><div class="missatge-error">Camp obligatori</div></div>
+          <div><label for="telefon">Telèfon fix <span class="opc">(opcional)</span></label><input type="tel" id="telefon" inputmode="tel"></div>
+          <div><label for="email">Email <span class="opc">(opcional)</span></label><input type="email" id="email" inputmode="email" autocapitalize="off"></div>
+          <div class="ample" data-camp="comConegut"><label for="comConegut">Com ens heu conegut?</label>
+            <select id="comConegut"><option value="">— Trieu —</option><option>Escola / institut</option><option>Pediatre/a o metge/essa</option><option>CDIAP / EAP / CSMIJ</option><option>Família o amics</option><option>Internet / Google</option><option>Xarxes socials</option><option>Cartell al carrer</option><option>Altres</option></select><div class="missatge-error">Camp obligatori</div></div>
+        </div>
+      </section>
+
+      <!-- OBSERVACIONS -->
+      <section>
+        <h2>Observacions</h2>
+        <label for="observacions">Voleu afegir alguna cosa? <span class="opc">(opcional)</span></label>
+        <textarea id="observacions" rows="4" maxlength="500" placeholder="Qualsevol cosa que vulgueu que sapiguem"></textarea>
+      </section>
+
+      <!-- CONSENTIMENT INFORMAT -->
+      <section>
+        <h2>Consentiment informat</h2>
+        <div class="intro-legal" id="intro-consentiment"></div>
+        <div id="llista-consentiment"></div>
+      </section>
+
+      <!-- DRETS D'IMATGE -->
+      <section>
+        <h2>Autorització drets d'imatge</h2>
+        <p class="preambul" id="preambul-imatge"></p>
+        <div class="intro-legal" id="intro-imatge"></div>
+        <div id="llista-imatge"></div>
+        <p class="nota" id="nota-legal"></p>
+      </section>
+
+      <!-- PROTECCIÓ DE DADES -->
+      <section>
+        <h2>Protecció de dades</h2>
+        <div class="text-legal" id="text-proteccio">Carregant…</div>
+        <div data-camp="proteccioDades">
+          <label class="check"><input type="checkbox" id="proteccioDades"><span><strong>He llegit i accepto</strong> el tractament de les dades personals i de salut descrit a dalt.</span></label>
+          <div class="missatge-error">Cal acceptar-ho per continuar.</div>
+        </div>
+      </section>
+
+      <!-- SIGNATURA -->
+      <section data-camp="firma">
+        <h2 id="titol-firma">Signatura</h2>
+        <p class="preambul">Amb aquesta signatura signeu el consentiment informat i l'autorització de drets d'imatge, amb les respostes que heu marcat.</p>
+        <div class="canvas-wrap">
+          <canvas id="canvas"></canvas>
+          <div class="linia-firma"></div>
+          <div class="placeholder-firma" id="placeholder-firma">Signeu aquí amb el dit o el llapis</div>
+        </div>
+        <div class="missatge-error">Cal signar per continuar.</div>
+        <div class="barra-firma">
+          <p>Signa: <strong id="nom-signant">—</strong></p>
+          <button type="button" class="boto boto-sec" id="esborrar">Esborrar signatura</button>
+        </div>
+      </section>
+
+      <!-- SEGONA SIGNATURA (quan signen tots dos) -->
+      <section data-camp="firma2" id="seccio-firma2" class="oculta">
+        <h2>Signatura de la mare / tutora</h2>
+        <div class="canvas-wrap">
+          <canvas id="canvas2"></canvas>
+          <div class="linia-firma"></div>
+          <div class="placeholder-firma" id="placeholder-firma2">Signeu aquí amb el dit o el llapis</div>
+        </div>
+        <div class="missatge-error">Cal signar per continuar.</div>
+        <div class="barra-firma">
+          <p>Signa: <strong id="nom-signant2">—</strong></p>
+          <button type="button" class="boto boto-sec" id="esborrar2">Esborrar signatura</button>
+        </div>
+      </section>
+
+      <button type="submit" class="boto boto-princ" id="enviar">Enviar</button>
+    </div>
+  </form>
+</main>
+
+<div id="pantalla-ok" class="oculta">
+  <div class="tic">✓</div>
+  <h2>Moltes gràcies!</h2>
+  <p>Les vostres dades s'han desat correctament.<br>Podeu tornar la tablet a recepció.</p>
+  <button class="boto boto-princ" style="max-width:420px" id="nou">Nou formulari</button>
+</div>
+
+<!-- Configuració (només el personal). S'obre la primera vegada, o mantenint premut el logo 3 segons. -->
+<div id="pantalla-config" class="oculta">
+  <section>
+    <h2>Configuració de la tablet</h2>
+    <p class="ajuda">Només cal fer-ho una vegada. L'adreça i la clau les dona l'script de Google (vegeu el LLEGEIX-ME).</p>
+    <label for="cfg-url">Adreça del receptor (acaba en /exec)</label>
+    <input type="text" id="cfg-url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+    <label for="cfg-clau" style="margin-top:14px">Clau</label>
+    <input type="text" id="cfg-clau" autocapitalize="off" autocomplete="off" spellcheck="false">
+    <div id="resultat-config"></div>
+    <div class="botons">
+      <button type="button" class="boto boto-sec" id="cfg-provar">Provar connexió</button>
+      <button type="button" class="boto boto-princ" id="cfg-desar">Desar</button>
+    </div>
+    <div class="botons"><button type="button" class="boto boto-sec" id="cfg-tancar">Tancar</button></div>
+    <p class="nota" id="cfg-pendents"></p>
+  </section>
+</div>
+
+<template id="tpl-progenitor">
+  <h3 data-titol></h3>
+  <div class="graella-3">
+    <div data-camp="__Nom"><label>Nom i cognoms</label><input type="text" data-k="nom" autocapitalize="words"><div class="missatge-error">Camp obligatori</div></div>
+    <div data-camp="__Edat"><label>Edat</label><input type="text" data-k="edat" inputmode="numeric" maxlength="3"><div class="missatge-error">Camp obligatori</div></div>
+    <div data-camp="__Dni"><label>DNI / NIE</label><input type="text" data-k="dni" autocapitalize="characters"><div class="missatge-error">Camp obligatori</div></div>
+  </div>
+  <div class="graella" style="margin-top:16px">
+    <div data-camp="__Professio"><label>Professió</label><input type="text" data-k="professio"><div class="missatge-error">Camp obligatori</div></div>
+    <div data-camp="__Mobil"><label>Mòbil</label><input type="tel" data-k="mobil" inputmode="tel"><div class="missatge-error">Camp obligatori</div></div>
+  </div>
+</template>
+
+<script src="pdf-lib.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const form = $('#form');
+  let tipus = null, T = null;
+
+  // ---- Blocs pare / mare (mateixa plantilla) ----
+  for (const [qui, titol] of [['pare', 'Pare / Tutor'], ['mare', 'Mare / Tutora']]) {
+    const bloc = $('#bloc-' + qui);
+    bloc.append($('#tpl-progenitor').content.cloneNode(true));
+    bloc.querySelector('[data-titol]').textContent = titol;
+    bloc.querySelectorAll('[data-camp]').forEach(el => el.dataset.camp = el.dataset.camp.replace('__', qui));
+    bloc.querySelectorAll('input').forEach(i => { i.id = qui + '-' + i.dataset.k; i.previousElementSibling.htmlFor = i.id; });
+  }
+
+  // ---- Textos legals (venen de textos.json) ----
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  fetch('textos.json').then(r => r.json()).then(t => {
+    T = t;
+    $('#text-proteccio').textContent = t.proteccioDades;
+    $('#preambul-imatge').textContent = t.imatge.preambul;
+    $('#nota-legal').textContent = t.notaLegal;
+    if (tipus) pintaAutoritzacions();
+  }).catch(() => { $('#text-proteccio').textContent = "No s'ha pogut carregar el text. Tanqueu i torneu a obrir l'aplicació."; });
+
+  function llistaSiNo(contenidor, prefix, opcions) {
+    contenidor.innerHTML = opcions.map(o => `
+      <div class="autoritzacio" data-camp="${prefix}-${o.id}">
+        <div class="cos"><strong>${esc(o.titol)}</strong>${o.text ? `<p>${esc(o.text)}</p>` : ''}<div class="missatge-error">Responeu sí o no.</div></div>
+        <div class="sino">
+          <label><input type="radio" name="${prefix}-${o.id}" value="si"><span>Sí</span></label>
+          <label><input type="radio" name="${prefix}-${o.id}" value="no"><span>No</span></label>
+        </div>
+      </div>`).join('');
+  }
+  function pintaAutoritzacions() {
+    llistaSiNo($('#llista-consentiment'), 'cons', T.consentiment[tipus]);
+    llistaSiNo($('#llista-imatge'), 'img', T.imatge[tipus]);
+    actualitzaIntros();
+  }
+
+  // ---- Adult / menor ----
+  document.querySelectorAll('[data-tipus]').forEach(b => b.addEventListener('click', () => triaTipus(b.dataset.tipus)));
+  function triaTipus(t) {
+    if (t === tipus) return;
+    tipus = t;
+    document.querySelectorAll('[data-tipus]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipus === t));
+    document.querySelectorAll('.nomes-menor').forEach(el => el.classList.toggle('oculta', t !== 'menor'));
+    document.querySelectorAll('.nomes-adult').forEach(el => el.classList.toggle('oculta', t !== 'adult'));
+    document.querySelector('label[for=dni] .opc').classList.toggle('oculta', t !== 'menor');
+    $('#titol-persona').textContent = t === 'menor' ? 'Dades personals del nen/a' : 'Dades personals';
+    $('[data-camp=tipus]').classList.remove('error');
+    $('#cos').classList.remove('oculta');
+    if (T) pintaAutoritzacions();
+    aplicaSigna();
+  }
+
+  // ---- Edat automàtica ----
+  $('#dataNaixement').addEventListener('change', () => {
+    const v = $('#dataNaixement').value; if (!v) return $('#edat').value = '';
+    const [a, m, d] = v.split('-').map(Number), avui = new Date();
+    let e = avui.getFullYear() - a; if (avui.getMonth() + 1 < m || (avui.getMonth() + 1 === m && avui.getDate() < d)) e--;
+    $('#edat').value = e >= 0 && e < 130 ? e + ' anys' : '';
+  });
+
+  // ---- Germans ----
+  form.querySelectorAll('input[name=germans]').forEach(r => r.addEventListener('change', () => {
+    $('#bloc-numGermans').classList.toggle('oculta', form.querySelector('input[name=germans]:checked')?.value !== 'si');
+  }));
+
+  // ---- Qui signa ----
+  const quiSigna = () => tipus === 'menor' ? (form.querySelector('input[name=signa]:checked')?.value || null) : null;
+  const progenitorsQueSignen = s => s === 'ambdos' ? ['pare', 'mare'] : (s === 'pare' || s === 'mare') ? [s] : [];
+  form.querySelectorAll('input[name=signa]').forEach(r => r.addEventListener('change', aplicaSigna));
+  function aplicaSigna() {
+    const s = quiSigna(), qui = progenitorsQueSignen(s), dos = s === 'ambdos';
+    $('#bloc-pare').classList.toggle('oculta', !qui.includes('pare'));
+    $('#bloc-mare').classList.toggle('oculta', !qui.includes('mare'));
+    $('#bloc-mare').classList.toggle('subbloc', qui.includes('pare'));
+    $('#bloc-altre').classList.toggle('oculta', s !== 'altre');
+    $('#seccio-firma2').classList.toggle('oculta', !dos);
+    $('#titol-firma').textContent = dos ? 'Signatura del pare / tutor' : 'Signatura';
+    redimensiona();
+    actualitzaSignant();
+  }
+  function signants() {
+    const v = id => $('#' + id).value.trim();
+    if (tipus === 'adult') return [{ nom: v('nomCognoms'), dni: v('dni') }];
+    const s = quiSigna();
+    if (s === 'altre') return [{ nom: v('altreNom'), dni: v('altreDni') }];
+    return progenitorsQueSignen(s).map(q => ({ nom: v(q + '-nom'), dni: v(q + '-dni') }));
+  }
+  function actualitzaSignant() {
+    const s = signants();
+    $('#nom-signant').textContent = s[0]?.nom || '—';
+    $('#nom-signant2').textContent = s[1]?.nom || '—';
+    actualitzaIntros();
+  }
+  // Quan signen tots dos, el text passa a plural
+  const plural = p => p.replace("major d'edat", "majors d'edat").replace('amb número de DNI {dniSignant}', 'amb números de DNI {dniSignant}')
+    .replace('en qualitat de pare/mare/representant legal', 'en qualitat de pare i mare').replace('autoritzo', 'autoritzem');
+  function actualitzaIntros() {
+    if (!T || !tipus) return;
+    const s = signants(), menor = $('#nomCognoms').value.trim(), dniMenor = $('#dni').value.trim();
+    const llista = k => s.length ? s.map(x => x[k] || '__________').join(' i ') : '__________';
+    const v = {
+      signant: `<b>${esc(llista('nom'))}</b>`, dniSignant: `<b>${esc(llista('dni'))}</b>`,
+      menor: `<b>${esc(menor || '__________')}</b>`, dniMenor: dniMenor ? `, amb número de DNI <b>${esc(dniMenor)}</b>` : ''
+    };
+    const omple = p => esc(s.length === 2 ? plural(p) : p).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+    $('#intro-consentiment').innerHTML = omple(tipus === 'adult' ? T.consentiment.introAdult : T.consentiment.introMenor);
+    $('#intro-imatge').innerHTML = omple(tipus === 'adult' ? T.imatge.introAdult : T.imatge.introMenor);
+  }
+  form.addEventListener('input', e => { if (e.target.matches('#nomCognoms, #dni, #altreNom, #altreDni, [data-k=nom], [data-k=dni]')) actualitzaSignant(); });
+
+  // ---- Signatures (canvas) ----
+  function crearFirma(canvas, placeholder) {
+    const ctx = canvas.getContext('2d');
+    let dibuixant = false, buida = true, ultim = null;
+    function redimensiona() {
+      const r = canvas.getBoundingClientRect();
+      if (!r.width) return;
+      const dpr = Math.max(window.devicePixelRatio || 1, 1);
+      if (canvas.width === Math.round(r.width * dpr) && canvas.height === Math.round(r.height * dpr)) return;
+      const copia = buida ? null : canvas.toDataURL();
+      canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2.6;
+      if (copia) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = copia; }
+    }
+    const punt = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+      dibuixant = true; ultim = punt(e);
+      ctx.beginPath(); ctx.arc(ultim.x, ultim.y, ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fillStyle = '#111'; ctx.fill();
+      if (buida) { buida = false; placeholder.classList.add('oculta'); canvas.closest('section').classList.remove('error'); amagaErrorGeneral(); }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!dibuixant) return; e.preventDefault();
+      const p = punt(e);
+      ctx.beginPath(); ctx.moveTo(ultim.x, ultim.y);
+      const mig = { x: (ultim.x + p.x) / 2, y: (ultim.y + p.y) / 2 };
+      ctx.quadraticCurveTo(ultim.x, ultim.y, mig.x, mig.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ultim = p;
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => canvas.addEventListener(ev, () => dibuixant = false));
+    function esborra() { ctx.clearRect(0, 0, canvas.width, canvas.height); buida = true; placeholder.classList.remove('oculta'); }
+    // Firma retallada i amb fons blanc (perquè quedi bé al PDF)
+    function png() {
+      const w = canvas.width, h = canvas.height, dades = ctx.getImageData(0, 0, w, h).data;
+      let x0 = w, y0 = h, x1 = 0, y1 = 0;
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (dades[(y * w + x) * 4 + 3] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const m = 10; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w, x1 + m); y1 = Math.min(h, y1 + m);
+      const c = document.createElement('canvas'); c.width = x1 - x0; c.height = y1 - y0;
+      const cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+      cx.drawImage(canvas, x0, y0, c.width, c.height, 0, 0, c.width, c.height);
+      return c.toDataURL('image/png');
+    }
+    return { redimensiona, esborra, png, buida: () => buida };
+  }
+  const F1 = crearFirma($('#canvas'), $('#placeholder-firma'));
+  const F2 = crearFirma($('#canvas2'), $('#placeholder-firma2'));
+  function redimensiona() { F1.redimensiona(); F2.redimensiona(); }
+  function esborraFirma() { F1.esborra(); F2.esborra(); }
+  window.addEventListener('resize', redimensiona);
+  $('#esborrar').addEventListener('click', F1.esborra);
+  $('#esborrar2').addEventListener('click', F2.esborra);
+
+  // ---- Recollida, validació i enviament ----
+  const amagaErrorGeneral = () => { if (!form.querySelector('[data-camp].error')) $('#error-general').classList.add('oculta'); };
+  const netejaError = e => { e.target.closest('[data-camp]')?.classList.remove('error'); amagaErrorGeneral(); };
+  form.addEventListener('input', netejaError);
+  form.addEventListener('change', netejaError);
+
+  function recull() {
+    const v = id => $('#' + id).value.trim();
+    const persona = qui => Object.fromEntries(['nom', 'edat', 'dni', 'professio', 'mobil'].map(k => [k, v(qui + '-' + k)]));
+    const respostes = (prefix, opcions) => Object.fromEntries((opcions || []).map(o => [o.id, form.querySelector(`input[name="${prefix}-${o.id}"]:checked`)?.value || null]));
+    const d = {
+      tipus, nomCognoms: v('nomCognoms'), dataNaixement: v('dataNaixement'), dni: v('dni'),
+      germans: form.querySelector('input[name=germans]:checked')?.value || null, numGermans: v('numGermans'),
+      adreca: v('adreca'), municipi: v('municipi'), telefon: v('telefon'), email: v('email'), comConegut: v('comConegut'), observacions: v('observacions'),
+      consentiments: respostes('cons', T?.consentiment[tipus]), imatge: respostes('img', T?.imatge[tipus]),
+      proteccioDades: $('#proteccioDades').checked
+    };
+    if (tipus === 'adult') Object.assign(d, { professio: v('professio'), estatCivil: v('estatCivil'), fills: v('fills'), mobil: v('mobil') });
+    else Object.assign(d, {
+      centreEducatiu: v('centreEducatiu'), mestre: v('mestre'),
+      pare: persona('pare'), mare: persona('mare'),
+      signa: quiSigna(),
+      altre: { nom: v('altreNom'), dni: v('altreDni'), mobil: v('altreMobil') }
+    });
+    return d;
+  }
+
+  function errorsDe(d) {
+    const e = [];
+    if (!d.tipus) return ['tipus'];
+    if (!d.nomCognoms) e.push('nomCognoms');
+    if (!d.dataNaixement) e.push('dataNaixement');
+    if (!d.germans) e.push('germans');
+    else if (d.germans === 'si' && !(parseInt(d.numGermans, 10) >= 1)) e.push('numGermans');
+    for (const k of ['adreca', 'municipi', 'comConegut']) if (!d[k]) e.push(k);
+    if (d.tipus === 'adult') {
+      for (const k of ['dni', 'professio', 'estatCivil', 'fills', 'mobil']) if (!d[k]) e.push(k);
+    } else {
+      for (const k of ['centreEducatiu', 'mestre']) if (!d[k]) e.push(k);
+      const maj = k => k[0].toUpperCase() + k.slice(1);
+      if (!d.signa) e.push('signa');
+      else if (d.signa === 'altre') { for (const k of ['nom', 'dni', 'mobil']) if (!d.altre[k]) e.push('altre' + maj(k)); }
+      else for (const q of progenitorsQueSignen(d.signa)) for (const k of ['nom', 'edat', 'dni', 'professio', 'mobil']) if (!d[q][k]) e.push(q + maj(k));
+      if (d.signa === 'ambdos' && F2.buida()) e.push('firma2');
+    }
+    for (const [id, r] of Object.entries(d.consentiments)) if (!r) e.push('cons-' + id);
+    for (const [id, r] of Object.entries(d.imatge)) if (!r) e.push('img-' + id);
+    if (!d.proteccioDades) e.push('proteccioDades');
+    if (F1.buida()) e.push('firma');
+    return e;
+  }
+
+  function marcaErrors(camps) {
+    document.querySelectorAll('[data-camp]').forEach(el => el.classList.toggle('error', camps.includes(el.dataset.camp)));
+    const err = $('#error-general');
+    err.textContent = 'Reviseu els camps marcats en vermell.';
+    err.classList.toggle('oculta', !camps.length);
+    const primer = [...document.querySelectorAll('[data-camp].error')].find(el => el.offsetParent);
+    if (primer) primer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!T) return alertaError("No s'han pogut carregar els textos. Tanqueu i torneu a obrir l'aplicació.");
+    if (!Config.llegeix()) return obreConfig();
+    const d = recull();
+    const errs = errorsDe(d);
+    if (errs.length) return marcaErrors(errs);
+    marcaErrors([]);
+    d.firma = F1.png();
+    if (d.signa === 'ambdos') d.firma2 = F2.png();
+    const boto = $('#enviar'); boto.disabled = true; boto.textContent = 'Desant…';
+    try {
+      // Es desa primer a la tablet; l'enviament a Google es fa després, sol (i es reintenta si no hi ha internet)
+      const r = prepara(d, T);
+      const ara = new Date();
+      r.id = ara.toISOString().replace(/[-:.TZ]/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+      r.data = ara.toISOString();
+      r.textos = T; // els textos que ha vist i signat aquesta persona
+      await BD.posa(r);
+      reinicia();
+      $('#pantalla-ok').classList.remove('oculta');
+      sincronitza();
+    } catch (err) {
+      console.error(err);
+      alertaError("No s'ha pogut desar a la tablet. Torneu-ho a provar i, si continua, aviseu a recepció.");
+    } finally {
+      boto.disabled = false; boto.textContent = 'Enviar';
+    }
+  });
+
+  function alertaError(text) {
+    const el = $('#error-general'); el.textContent = text; el.classList.remove('oculta');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Esborra-ho tot perquè la persona següent no vegi res de l'anterior
+  function reinicia() {
+    form.reset(); esborraFirma(); tipus = null;
+    document.querySelectorAll('[data-tipus]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+    $('#error-general').classList.add('oculta');
+    aplicaSigna();
+    $('#bloc-numGermans').classList.add('oculta');
+    $('#cos').classList.add('oculta');
+    $('#nom-signant').textContent = '—';
+    window.scrollTo(0, 0);
+  }
+  $('#nou').addEventListener('click', () => $('#pantalla-ok').classList.add('oculta'));
+  // =====================================================================
+  //  A PARTIR D'AQUÍ: el que abans feia l'ordinador (server.js)
+  //  - prepara(): neteja les dades
+  //  - crearPdf(): els 3 documents signats
+  //  - columnes(): les columnes del full de càlcul
+  //  - BD: cua de registres pendents d'enviar (IndexedDB, dins la tablet)
+  //  - sincronitza(): envia els pendents a Google (Apps Script)
+  // =====================================================================
+
+  // ---------- Utilitats ----------
+  const net = s => String(s ?? '').trim().slice(0, 300);
+  const nomFitxer = s => net(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'sense-nom';
+  const dataCat = iso => /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-').reverse().join('/') : iso;
+  function edat(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const [a, m, d] = iso.split('-').map(Number), avui = new Date();
+    let e = avui.getFullYear() - a;
+    if (avui.getMonth() + 1 < m || (avui.getMonth() + 1 === m && avui.getDate() < d)) e--;
+    return e >= 0 && e < 130 ? String(e) : '';
+  }
+  const MESOS = ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost", 'de setembre', "d'octubre", 'de novembre', 'de desembre'];
+  function dataLlarga(dt) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(dt).map(x => [x.type, x.value]));
+    return `${p.day} ${MESOS[p.month - 1]} de ${p.year}`;
+  }
+  const dataHora = dt => dt.toLocaleString('ca-ES', { timeZone: 'Europe/Madrid' });
+  const ompleText = (plantilla, v) => plantilla.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+  const textGermans = r => r.germans === 'si' ? `Sí (${r.numGermans})` : r.germans === 'no' ? 'No' : (r.germans || '');
+  // La lletra del PDF (Helvetica) no té emojis ni alguns símbols: els canviem per "?" perquè no falli
+  const ansi = s => String(s ?? '').replace(/[^\n\x20-\x7E\xA0-\xFF\u0152\u0153\u0160\u0161\u0178\u017D\u017E\u0192\u02C6\u02DC\u2013\u2014\u2018-\u201A\u201C-\u201E\u2020-\u2022\u2026\u2030\u2039\u203A\u20AC\u2122]/gu, '?');
+
+  // ---------- Neteja (igual que feia el servidor) ----------
+  const netejaPersona = (p = {}) => ({ nom: net(p.nom), edat: net(p.edat), dni: net(p.dni).toUpperCase(), professio: net(p.professio), mobil: net(p.mobil) });
+  function prepara(d, t) {
+    const tipus = d.tipus === 'menor' ? 'menor' : 'adult';
+    const r = {
+      tipus,
+      nomCognoms: net(d.nomCognoms), dataNaixement: net(d.dataNaixement), dni: net(d.dni).toUpperCase(),
+      germans: d.germans === 'si' || d.germans === 'no' ? d.germans : null, numGermans: d.germans === 'si' ? net(d.numGermans) : '',
+      adreca: net(d.adreca), municipi: net(d.municipi), telefon: net(d.telefon), email: net(d.email), comConegut: net(d.comConegut),
+      observacions: net(d.observacions).replace(/\s+/g, ' ').slice(0, 500)
+    };
+    r.edat = edat(r.dataNaixement);
+    if (tipus === 'adult') Object.assign(r, { professio: net(d.professio), estatCivil: net(d.estatCivil), fills: net(d.fills), mobil: net(d.mobil) });
+    if (tipus === 'menor') {
+      Object.assign(r, { centreEducatiu: net(d.centreEducatiu), mestre: net(d.mestre), pare: netejaPersona(d.pare), mare: netejaPersona(d.mare) });
+      r.signa = ['pare', 'mare', 'ambdos', 'altre'].includes(d.signa) ? d.signa : null;
+      // Només es desen les dades de qui omple el formulari
+      for (const q of ['pare', 'mare']) if (!progenitorsQueSignen(r.signa).includes(q)) r[q] = netejaPersona({});
+      if (r.signa === 'altre') r.altre = { nom: net(d.altre?.nom), dni: net(d.altre?.dni).toUpperCase(), mobil: net(d.altre?.mobil) };
+    }
+    r.signants = tipus === 'adult' ? [{ nom: r.nomCognoms, dni: r.dni, mobil: r.mobil }]
+      : r.signa === 'altre' ? [r.altre]
+      : progenitorsQueSignen(r.signa).map(q => ({ nom: r[q].nom, dni: r[q].dni, mobil: r[q].mobil }));
+    r.signant = { nom: r.signants.map(x => x.nom).join(' i '), dni: r.signants.map(x => x.dni).join(' i '), mobil: r.signants.map(x => x.mobil).join(' / ') };
+    const resp = (llista, origen) => Object.fromEntries((llista || []).map(o => [o.id, ['si', 'no'].includes(origen?.[o.id]) ? origen[o.id] : null]));
+    r.consentiments = resp(t.consentiment[tipus], d.consentiments);
+    r.imatge = resp(t.imatge[tipus], d.imatge);
+    r.proteccioDades = d.proteccioDades === true;
+    r.firma = d.firma;
+    if (r.signa === 'ambdos') r.firma2 = d.firma2;
+    return r;
+  }
+
+  // ---------- Codi de pacient ----------
+  // Adults: es reconeixen pel DNI. Menors: pel nom + data de naixement (molts no tenen DNI).
+  const clauDni = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const clauPacient = r => r.tipus === 'adult'
+    ? (clauDni(r.dni) ? 'A:' + clauDni(r.dni) : null)
+    : 'M:' + nomFitxer(r.nomCognoms) + '|' + r.dataNaixement;
+  const nomPdf = r => `${r.id.slice(0, 8)}_recepcio_${r.id.slice(-4)}.pdf`;
+
+  // ---------- PDF: 3 pàgines, com els documents en paper ----------
+  function partirLinies(text, font, mida, ample) {
+    const linies = [];
+    for (const paragraf of ansi(text).split('\n')) {
+      let linia = '';
+      for (const paraula of paragraf.split(/\s+/)) {
+        const prova = linia ? linia + ' ' + paraula : paraula;
+        if (font.widthOfTextAtSize(prova, mida) > ample && linia) { linies.push(linia); linia = paraula; }
+        else linia = prova;
+      }
+      linies.push(linia);
+    }
+    return linies;
+  }
+
+  async function crearPdf(r) {
+    const t = r.textos;
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+    const pdf = await PDFDocument.create();
+    pdf.setTitle(ansi(`Recepció ${r.nomCognoms}`)); pdf.setAuthor('SINAPSIS');
+    const f = await pdf.embedFont(StandardFonts.Helvetica);
+    const fb = await pdf.embedFont(StandardFonts.HelveticaBold);
+    const fi = await pdf.embedFont(StandardFonts.HelveticaOblique);
+    const firma = await pdf.embedPng(r.firma);
+    const firma2 = r.firma2 ? await pdf.embedPng(r.firma2) : null;
+    const W = 595.28, H = 841.89, M = 60, AMPLE = W - 2 * M;
+    const vermell = rgb(0.80, 0.12, 0.16), gris = rgb(0.38, 0.38, 0.38), blau = rgb(0.17, 0.29, 0.5);
+    const avui = new Date(r.data);
+    const dos = r.signants?.length === 2;
+    const v = { signant: r.signant.nom, dniSignant: r.signant.dni, menor: r.nomCognoms, dniMenor: r.dni ? `, amb número de DNI ${r.dni}` : '' };
+    let pag, y;
+
+    const novaPagina = () => {
+      pag = pdf.addPage([W, H]); y = H - 50;
+      pag.drawText('S', { x: M, y: y - 22, size: 26, font: fb, color: vermell });
+      pag.drawText('INAPSIS', { x: M + fb.widthOfTextAtSize('S', 26), y: y - 22, size: 26, font: fb, color: gris });
+      pag.drawText(ansi(t.subtitol), { x: M, y: y - 36, size: 8.5, font: f, color: gris });
+      partirLinies(t.notaLegal, fi, 7.5, AMPLE).forEach((l, i) => pag.drawText(l, { x: M, y: 72 - i * 10, size: 7.5, font: fi, color: gris }));
+      pag.drawLine({ start: { x: M, y: 50 }, end: { x: W - M, y: 50 }, thickness: 0.5, color: gris });
+      const peu = ansi(t.peu), amplePeu = f.widthOfTextAtSize(peu, 7.5);
+      pag.drawText(peu, { x: (W - amplePeu) / 2, y: 38, size: 7.5, font: f, color: gris });
+      const ref = `Pacient ${r.codi} · Ref. ${r.id}`;
+      pag.drawText(ref, { x: W - M - f.widthOfTextAtSize(ref, 6.5), y: 24, size: 6.5, font: f, color: gris });
+      y -= 60;
+    };
+    const text = (s, { font = f, mida = 10, color = rgb(0, 0, 0), salt = 4, x = M, ample = AMPLE } = {}) => {
+      for (const l of partirLinies(s, font, mida, ample)) { pag.drawText(l, { x, y: y - mida, size: mida, font, color }); y -= mida + salt; }
+    };
+    const titol = s => {
+      s = ansi(s);
+      const a = fb.widthOfTextAtSize(s, 12);
+      pag.drawText(s, { x: (W - a) / 2, y: y - 12, size: 12, font: fb });
+      pag.drawLine({ start: { x: (W - a) / 2, y: y - 15 }, end: { x: (W + a) / 2, y: y - 15 }, thickness: 0.8 });
+      y -= 34;
+    };
+    const llocData = () => {
+      const s = ansi(`${t.poblacioSignatura}, a ${dataLlarga(avui)}`);
+      pag.drawText(s, { x: W - M - f.widthOfTextAtSize(s, 10), y: y - 10, size: 10, font: f }); y -= 34;
+    };
+    const seccio = s => {
+      pag.drawText(s, { x: M, y: y - 11, size: 11, font: f, color: blau });
+      pag.drawLine({ start: { x: M, y: y - 16 }, end: { x: W - M, y: y - 16 }, thickness: 0.7, color: blau });
+      y -= 28;
+    };
+    const camps = parells => {
+      for (const fila of parells) {
+        const cols = Array.isArray(fila[0]) ? fila : [fila];
+        let alt = 0;
+        cols.forEach(([et, val], i) => {
+          const xx = cols.length > 1 ? M + i * (AMPLE / cols.length) : M;
+          const etiqueta = /[?:]$/.test(et) ? et : et + ':';
+          pag.drawText(etiqueta, { x: xx, y: y - 10, size: 10, font: f, color: gris });
+          const w = f.widthOfTextAtSize(etiqueta, 10) + 5;
+          const linies = partirLinies(val || '—', f, 10, (cols.length > 1 ? AMPLE / cols.length : AMPLE) - w - 6);
+          linies.forEach((l, k) => pag.drawText(l, { x: xx + w, y: y - 10 - k * 13, size: 10, font: f }));
+          alt = Math.max(alt, linies.length * 13);
+        });
+        y -= alt + 7;
+      }
+    };
+    const blocFirma = etiqueta => {
+      const llista = dos
+        ? [[firma, 'Signatura pare/tutor', r.signants[0]], [firma2, 'Signatura mare/tutora', r.signants[1]]]
+        : [[firma, etiqueta, r.signant]];
+      const maxW = dos ? 170 : 200, mitja = dos ? 95 : 120;
+      const mides = llista.map(([img]) => { const e = Math.min(maxW / img.width, 75 / img.height); return [img.width * e, img.height * e]; });
+      const fhMax = Math.max(...mides.map(m => m[1]));
+      y = Math.max(y - 10, 110 + fhMax + 40);
+      const yBase = y - fhMax - 4;
+      llista.forEach(([img, et, qui], i) => {
+        const cx = dos ? M + AMPLE * (i ? 0.75 : 0.25) : W / 2;
+        const [fw, fh] = mides[i];
+        pag.drawImage(img, { x: cx - fw / 2, y: yBase + 4, width: fw, height: fh });
+        pag.drawLine({ start: { x: cx - mitja, y: yBase }, end: { x: cx + mitja, y: yBase }, thickness: 0.5, color: gris });
+        et = ansi(et);
+        pag.drawText(et, { x: cx - f.widthOfTextAtSize(et, 10) / 2, y: yBase - 14, size: 10, font: f });
+        const s = ansi(`${qui.nom} · DNI ${qui.dni} · ${dataHora(avui)}`);
+        pag.drawText(s, { x: cx - f.widthOfTextAtSize(s, 7.5) / 2, y: yBase - 26, size: 7.5, font: f, color: gris });
+      });
+      y = yBase;
+    };
+    const opcio = (resposta, titolOpcio, desc) => {
+      const marca = resposta === 'si' ? 'SÍ' : 'NO';
+      pag.drawRectangle({ x: M, y: y - 13, width: 26, height: 15, borderColor: resposta === 'si' ? vermell : gris, borderWidth: 1, color: resposta === 'si' ? rgb(1, 0.94, 0.94) : rgb(1, 1, 1) });
+      pag.drawText(marca, { x: M + 13 - fb.widthOfTextAtSize(marca, 9) / 2, y: y - 9, size: 9, font: fb, color: resposta === 'si' ? vermell : gris });
+      text(titolOpcio, { font: fb, mida: 10.5, x: M + 36, ample: AMPLE - 36, salt: 3 });
+      if (desc) { y -= 2; text(desc, { mida: 8.5, x: M + 36, ample: AMPLE - 36, salt: 2.5 }); }
+      y -= 10;
+    };
+
+    // Pàgina 1: dades
+    novaPagina();
+    seccio('DADES PERSONALS');
+    if (r.tipus === 'adult') {
+      camps([
+        ['Nom i cognoms', r.nomCognoms],
+        [['Data de naixement', dataCat(r.dataNaixement)], ['Edat', r.edat]],
+        ['DNI', r.dni],
+        ['Professió', r.professio],
+        [['Estat civil', r.estatCivil], ['Fills', r.fills]],
+        ['Germans', textGermans(r)],
+        [['Adreça', r.adreca], ['Telèfon', r.telefon]],
+        [['Municipi', r.municipi], ['Mòbil', r.mobil]],
+        ['Email', r.email],
+        ['Com ens heu conegut?', r.comConegut],
+        ['Observacions', r.observacions]
+      ]);
+    } else {
+      camps([
+        ['Nom i cognoms', r.nomCognoms],
+        [['Data de naixement', dataCat(r.dataNaixement)], ['Edat', r.edat]],
+        ['DNI', r.dni],
+        ['Centre educatiu', r.centreEducatiu],
+        ['Nom del/de la mestra/e', r.mestre]
+      ]);
+      y -= 10; seccio('DADES FAMILIARS');
+      const blocs = r.signa ? progenitorsQueSignen(r.signa).map(q => [q === 'pare' ? 'Pare/Tutor' : 'Mare/Tutora', r[q]]) : [['Pare/Tutor', r.pare], ['Mare/Tutora', r.mare]];
+      for (const [et, p] of blocs) {
+        camps([[et, p.nom], [['Edat', p.edat], ['DNI', p.dni]], [['Professió', p.professio], ['Mòbil', p.mobil]]]);
+        y -= 6;
+      }
+      if (r.signa === 'altre') { camps([['Altre representant legal', r.altre.nom], [['DNI', r.altre.dni], ['Mòbil', r.altre.mobil]]]); y -= 6; }
+      camps([['Germans', textGermans(r)], [['Adreça', r.adreca], ['Telèfon', r.telefon]], ['Municipi', r.municipi], ['Email', r.email], ['Com ens heu conegut?', r.comConegut], ['Observacions', r.observacions]]);
+    }
+    y -= 8;
+    seccio('PROTECCIÓ DE DADES');
+    text(t.proteccioDades, { mida: 8.5, salt: 2.5 });
+    y -= 4;
+    text('[X] He llegit i accepto el tractament de les dades personals i de salut.', { mida: 9 });
+    y -= 6;
+    text(`Data: ${dataCat(avui.toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }))}`, { mida: 10 });
+
+    // Pàgina 2: consentiment informat
+    novaPagina(); llocData(); titol(t.consentiment.titol);
+    text(ompleText((dos ? plural : x => x)(r.tipus === 'adult' ? t.consentiment.introAdult : t.consentiment.introMenor), v), { mida: 10.5, salt: 6 });
+    y -= 14;
+    for (const o of t.consentiment[r.tipus]) opcio(r.consentiments[o.id], o.titol, o.text);
+    blocFirma(r.tipus === 'adult' ? t.consentiment.signaturaAdult : t.consentiment.signaturaMenor);
+
+    // Pàgina 3: drets d'imatge
+    novaPagina(); llocData(); titol(t.imatge.titol);
+    text(t.imatge.preambul, { mida: 10.5, salt: 6 });
+    y -= 10;
+    text(ompleText((dos ? plural : x => x)(r.tipus === 'adult' ? t.imatge.introAdult : t.imatge.introMenor), v), { mida: 10.5, salt: 6 });
+    y -= 14;
+    for (const o of t.imatge[r.tipus]) opcio(r.imatge[o.id], o.titol);
+    blocFirma(r.tipus === 'adult' ? t.imatge.signaturaAdult : t.imatge.signaturaMenor);
+
+    return pdf.save();
+  }
+
+  // ---------- Columnes del full de càlcul (Adults / Menors) ----------
+  function columnes(tipus, t) {
+    const sn = v => v === 'si' ? 'Sí' : v === 'no' ? 'No' : '';
+    const base = [
+      ['Codi', r => r.codi || ''],
+      ['Data', r => r.data],
+      ['Nom i cognoms', r => r.nomCognoms],
+      ['Data naixement', r => dataCat(r.dataNaixement)],
+      ['Edat', r => r.edat],
+      ['DNI', r => r.dni]
+    ];
+    const especifiques = tipus === 'adult' ? [
+      ['Professió', r => r.professio], ['Estat civil', r => r.estatCivil], ['Fills', r => r.fills], ['Germans', textGermans],
+      ['Telèfon', r => r.telefon], ['Mòbil', r => r.mobil]
+    ] : [
+      ['Centre educatiu', r => r.centreEducatiu], ['Mestre/a', r => r.mestre],
+      ['Pare/Tutor', r => r.pare.nom], ['Edat pare', r => r.pare.edat], ['DNI pare', r => r.pare.dni], ['Professió pare', r => r.pare.professio], ['Mòbil pare', r => r.pare.mobil],
+      ['Mare/Tutora', r => r.mare.nom], ['Edat mare', r => r.mare.edat], ['DNI mare', r => r.mare.dni], ['Professió mare', r => r.mare.professio], ['Mòbil mare', r => r.mare.mobil],
+      ['Germans', textGermans], ['Telèfon', r => r.telefon]
+    ];
+    const comuns = [
+      ['Adreça', r => r.adreca], ['Municipi', r => r.municipi], ['Email', r => r.email], ['Com ens heu conegut', r => r.comConegut], ['Observacions', r => r.observacions || ''],
+      ['Signat per', r => r.signant.nom], ['DNI signant', r => r.signant.dni], ['Mòbil signant', r => r.signant.mobil || '']
+    ];
+    const cons = t.consentiment[tipus].map(o => ['CI: ' + o.titol.replace(/ (per a|amb) finalitats.*|\.$/g, ''), r => sn(r.consentiments?.[o.id])]);
+    const img = t.imatge[tipus].map(o => ['Imatge: ' + o.titol, r => sn(r.imatge?.[o.id])]);
+    return [...base, ...especifiques, ...comuns, ...cons, ...img, ['Document', nomPdf], ['Ref', r => r.id]];
+  }
+
+  // ---------- Cua de pendents (IndexedDB) ----------
+  const BD = (() => {
+    let obrint;
+    const obre = () => obrint ??= new Promise((ok, ko) => {
+      const rq = indexedDB.open('sinapsis', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('pendents', { keyPath: 'id' });
+      rq.onsuccess = () => ok(rq.result);
+      rq.onerror = () => { obrint = null; ko(rq.error); };
+    });
+    const tx = async (mode, fn) => {
+      const db = await obre();
+      return new Promise((ok, ko) => {
+        const t = db.transaction('pendents', mode), rq = fn(t.objectStore('pendents'));
+        t.oncomplete = () => ok(rq.result);
+        t.onerror = t.onabort = () => ko(t.error);
+      });
+    };
+    return {
+      posa: r => tx('readwrite', s => s.put(r)),
+      totes: () => tx('readonly', s => s.getAll()),
+      esborra: id => tx('readwrite', s => s.delete(id)),
+      compta: () => tx('readonly', s => s.count())
+    };
+  })();
+  // Que Chrome no esborri la cua si va just d'espai
+  navigator.storage?.persist?.().catch(() => {});
+
+  // ---------- Configuració (adreça de l'Apps Script i clau) ----------
+  const Config = {
+    llegeix() {
+      try { const url = localStorage.getItem('sinapsis-url'), clau = localStorage.getItem('sinapsis-clau'); return url && clau ? { url, clau } : null; }
+      catch { return null; }
+    },
+    desa(url, clau) { localStorage.setItem('sinapsis-url', url); localStorage.setItem('sinapsis-clau', clau); }
+  };
+
+  async function crida(cos, cfg = Config.llegeix()) {
+    if (!cfg) throw Object.assign(new Error('sense-configurar'), { servidor: true });
+    const control = new AbortController(), temps = setTimeout(() => control.abort(), 45000);
+    try {
+      // text/plain perquè el navegador no faci la consulta prèvia de CORS (Apps Script no la suporta)
+      const resp = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...cos, token: cfg.clau }), signal: control.signal, redirect: 'follow' });
+      const j = await resp.json().catch(() => null);
+      if (!j) throw new Error('resposta');
+      if (!j.ok) throw Object.assign(new Error(j.error || 'error'), { servidor: true });
+      return j;
+    } finally { clearTimeout(temps); }
+  }
+
+  const aBase64 = bytes => {
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+
+  // ---------- Enviament dels pendents ----------
+  let enviant = false, darrerError = null;
+  async function sincronitza() {
+    if (enviant) return;
+    enviant = true;
+    try {
+      const pendents = (await BD.totes()).sort((a, b) => a.id.localeCompare(b.id));
+      darrerError = null;
+      for (const r of pendents) {
+        if (r.errorPdf) continue; // no es pot generar: es queda guardat a la tablet (vegeu el LLEGEIX-ME)
+        if (!r.codi) {
+          const res = await crida({ accio: 'pacient', tipus: r.tipus, clau: clauPacient(r), nom: nomFitxer(r.nomCognoms) });
+          r.codi = res.codi;
+          await BD.posa(r);
+        }
+        let pdf;
+        try { pdf = await crearPdf(r); }
+        catch (err) { console.error(err); r.errorPdf = String(err.message || err); await BD.posa(r); continue; }
+        const cols = columnes(r.tipus, r.textos);
+        await crida({ accio: 'registre', id: r.id, tipus: r.tipus, codi: r.codi, nomPdf: nomPdf(r), capcalera: cols.map(c => c[0]), fila: cols.map(c => c[1](r)), pdf: aBase64(pdf) });
+        await BD.esborra(r.id);
+      }
+    } catch (err) {
+      console.warn('Enviament pendent:', err);
+      darrerError = err.message === 'clau' ? 'La clau no és correcta'
+        : err.message === 'sense-configurar' ? 'Falta configurar la tablet'
+        : err.servidor ? 'Error a Google: ' + err.message
+        : 'Sense connexió';
+    } finally {
+      enviant = false;
+      mostraEstat();
+    }
+  }
+
+  async function mostraEstat() {
+    let n = 0, errors = 0;
+    try { const tots = await BD.totes(); n = tots.length; errors = tots.filter(r => r.errorPdf).length; } catch {}
+    const el = $('#estat');
+    el.classList.toggle('oculta', !n);
+    el.classList.toggle('mal', !!darrerError || errors > 0);
+    el.textContent = !n ? '' : `${n} pendent${n > 1 ? 's' : ''} d'enviar` + (darrerError ? ` · ${darrerError}` : '') + (errors ? ` · ${errors} amb error` : '');
+    $('#cfg-pendents').textContent = n ? `A la tablet hi ha ${n} registre${n > 1 ? 's' : ''} pendent${n > 1 ? 's' : ''} d'enviar.` : 'No hi ha cap registre pendent d\'enviar.';
+  }
+
+  window.addEventListener('online', sincronitza);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronitza(); });
+  setInterval(sincronitza, 60 * 1000);
+
+  // ---------- Pantalla de configuració ----------
+  function obreConfig() {
+    const c = Config.llegeix();
+    $('#cfg-url').value = c?.url || '';
+    $('#cfg-clau').value = c?.clau || '';
+    $('#resultat-config').textContent = ''; $('#resultat-config').className = '';
+    $('#cfg-tancar').classList.toggle('oculta', !c);
+    $('#pantalla-config').classList.remove('oculta');
+    mostraEstat();
+  }
+  const valorsConfig = () => ({ url: $('#cfg-url').value.trim(), clau: $('#cfg-clau').value.trim() });
+  function resultatConfig(text, ok) { const el = $('#resultat-config'); el.textContent = text; el.className = ok ? 'ok' : 'mal'; }
+  async function provaConfig() {
+    const c = valorsConfig();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(c.url)) { resultatConfig("L'adreça ha de ser la de l'Apps Script i acabar en /exec.", false); return false; }
+    if (!c.clau) { resultatConfig('Falta la clau.', false); return false; }
+    resultatConfig('Provant…', true);
+    try { await crida({ accio: 'prova' }, c); resultatConfig('✓ Connexió correcta.', true); return true; }
+    catch (err) { resultatConfig(err.message === 'clau' ? 'La clau no és correcta.' : err.servidor ? 'Error a Google: ' + err.message : "No s'ha pogut connectar. Comproveu l'adreça i la wifi.", false); return false; }
+  }
+  $('#cfg-provar').addEventListener('click', provaConfig);
+  $('#cfg-desar').addEventListener('click', async () => {
+    if (!(await provaConfig())) return;
+    Config.desa(valorsConfig().url, valorsConfig().clau);
+    $('#pantalla-config').classList.add('oculta');
+    sincronitza();
+  });
+  $('#cfg-tancar').addEventListener('click', () => $('#pantalla-config').classList.add('oculta'));
+  // Mantenir premut el logo 3 segons obre la configuració
+  let tempsLogo;
+  $('.logo').addEventListener('pointerdown', () => { tempsLogo = setTimeout(obreConfig, 3000); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('.logo').addEventListener(ev, () => clearTimeout(tempsLogo)));
+
+  // ---------- Inici ----------
+  if (!Config.llegeix() || location.hash === '#config') obreConfig();
+  mostraEstat();
+  sincronitza();
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('Sense mode sense connexió:', err));
+  }
+})();
+</script>
+</body>
+</html>

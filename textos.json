@@ -1,0 +1,50 @@
+{
+  "centre": "SINAPSIS",
+  "subtitol": "Centre de psicologia i logopèdia",
+  "peu": "C/ Colom, 4 Baixos – 43700 EL VENDRELL – Telf 977 66 46 10 – www.centresinapsis.com – info@centresinapsis.net",
+  "notaLegal": "Les diferents autoritzacions esmentades s'atenen al que disposa la Llei 15/1999, de 13 de desembre, de Protecció de Dades de caràcter personal.",
+  "poblacioSignatura": "El Vendrell",
+
+  "proteccioDades": "[PENDENT DE REVISAR PER LA PERSONA RESPONSABLE DE PROTECCIÓ DE DADES] Les dades personals facilitades seran tractades per SINAPSIS amb la finalitat de gestionar l'atenció sanitària i administrativa. Les dades de salut es tracten amb el consentiment exprés de la persona interessada o del seu representant legal. Podeu exercir els drets d'accés, rectificació, supressió, oposició, limitació i portabilitat adreçant-vos a info@centresinapsis.net.",
+
+  "consentiment": {
+    "titol": "CONSENTIMENT INFORMAT",
+    "introAdult": "Jo, {signant}, major d'edat, amb número de DNI {dniSignant}, en qualitat de pacient, autoritzo als professionals del centre Sinapsis a:",
+    "introMenor": "En/Na {signant}, major d'edat, amb número de DNI {dniSignant}, en qualitat de pare/mare/representant legal del nen/a {menor}{dniMenor}, autoritzo als professionals del centre Sinapsis a:",
+    "signaturaAdult": "Signatura pacient",
+    "signaturaMenor": "Signatura pare/mare/representant legal",
+    "adult": [
+      { "id": "altresProfessionals", "titol": "Intercanviar informació amb d'altres professionals per a finalitats terapèutiques.", "text": "El professional podrà posar-se en contacte i compartir informació amb d'altres professionals que puguin tenir incidència i siguin d'interès per l'abordatge del cas tals com: ORL, metge, odontòleg, psiquiatra, etc." },
+      { "id": "imatgeVeu", "titol": "Enregistrar imatge i veu per a finalitats terapèutiques.", "text": "El professional podrà captar i enregistrar imatges i veu en interès de l'avaluació, diagnòstic i/o tractament en curs." },
+      { "id": "pedagogic", "titol": "Cedir la informació i enregistraments per a finalitats pedagògiques.", "text": "El representant legal cedeix de forma expressa, inequívoca i gratuïta, i sense limitació en el temps, els drets d'imatges exclusivament per l'ús en sessions clíniques, cursos i congressos amb finalitat terapèutica i pedagògica, a l'empara del que estableix l'article 18 de la Constitució Espanyola senyalat per la Llei 1/1982, de 5 de maig, sobre el dret a la intimitat personal i familiar i a la pròpia imatge." }
+    ],
+    "menor": [
+      { "id": "professorat", "titol": "Intercanviar informació amb el professorat per a finalitats terapèutiques.", "text": "El professional podrà posar-se en contacte i compartir informació amb el professor/mestre/tutor del centre educatiu del menor, referint-se única i exclusivament a l'avaluació, el diagnòstic i/o tractament del nen/a." },
+      { "id": "altresProfessionals", "titol": "Intercanviar informació amb d'altres professionals per a finalitats terapèutiques.", "text": "El professional podrà posar-se en contacte i compartir informació amb d'altres professionals que puguin tenir incidència i siguin d'interès per l'abordatge del cas tals com: ORL, pediatra, odontòleg, psiquiatra, etc." },
+      { "id": "imatgeVeu", "titol": "Enregistrar imatge i veu per a finalitats terapèutiques.", "text": "El professional podrà captar i enregistrar imatges i veu en interès de l'avaluació, diagnòstic i/o tractament en curs." },
+      { "id": "sortir", "titol": "Sortir del centre amb el seu/seva fill/a amb finalitats terapèutiques.", "text": "El professional podrà sortir al carrer amb el/la seu/seva fill/a, quan sigui necessari, a practicar el que s'han treballat a les sessions." },
+      { "id": "pedagogic", "titol": "Cedir la informació i enregistrament per a finalitats pedagògiques.", "text": "El representant legal cedeix de forma expressa, inequívoca i gratuïta, i sense limitació en el temps, els drets d'imatges exclusivament per l'ús en sessions clíniques, cursos i congressos amb finalitat terapèutica i pedagògica, a l'empara del que estableix l'article 18 de la Constitució Espanyola senyalat per la Llei 1/1982, de 5 de maig, sobre el dret a la intimitat personal i familiar i a la pròpia imatge." }
+    ]
+  },
+
+  "imatge": {
+    "titol": "AUTORITZACIÓ DRETS D'IMATGE",
+    "preambul": "Atès que el dret a la pròpia imatge és reconegut en l'article 18.1 de la Constitució i regulat per la Llei orgànica 1/1982, de 5 de maig, sobre el dret d'honor, a la intimitat personal i familiar i a la pròpia imatge, la direcció de Sinapsis us demana el consentiment per poder fer i publicar fotografies on quedeu clarament identificables.",
+    "introAdult": "Jo, {signant}, major d'edat, amb número de DNI {dniSignant} autoritzo als professionals del centre Sinapsis que la meva imatge pugui aparèixer en fotografies o vídeos corresponents a activitats realitzades o organitzades des del centre i publicades en:",
+    "introMenor": "En/Na {signant}, major d'edat, amb número de DNI {dniSignant}, en qualitat de pare/mare/representant legal del nen/a {menor}{dniMenor}, autoritzo als professionals del centre Sinapsis que la seva imatge pugui aparèixer en fotografies o vídeos corresponents a activitats realitzades o organitzades des del centre i publicades en:",
+    "signaturaAdult": "Signatura del pacient",
+    "signaturaMenor": "Signatura pare/mare/representant legal",
+    "adult": [
+      { "id": "web", "titol": "Pàgina web" },
+      { "id": "filmacions", "titol": "Filmacions destinades a difusió pública" },
+      { "id": "publicacions", "titol": "Fotografies per a revistes, díptics i/o publicacions" },
+      { "id": "xarxes", "titol": "Xarxes socials" }
+    ],
+    "menor": [
+      { "id": "web", "titol": "Pàgina web" },
+      { "id": "xarxes", "titol": "Xarxes socials (facebook del centre)" },
+      { "id": "filmacions", "titol": "Filmacions destinades a difusió pública" },
+      { "id": "publicacions", "titol": "Fotografies per a revistes, díptics i/o publicacions" }
+    ]
+  }
+}
